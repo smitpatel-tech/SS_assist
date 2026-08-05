@@ -62,3 +62,8 @@
 2026-08-05 21:34:51 [INFO    ] core.session_manager: Session stopped.  Files processed: 2
 2026-08-05 21:34:51 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
 2026-08-05 21:34:51 [INFO    ] __main__: Application exiting.
+2026-08-05 21:45:03 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 21:45:03 [INFO    ] core.analytics: Analytics disabled — using no-op client.
+2026-08-05 21:45:03 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 21:47:06 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 21:47:06 [INFO    ] __main__: Application exiting.
