@@ -25,13 +25,37 @@ _STATUS = {
 
 _APP_VERSION = "1.0.0"
 
+# ---------------------------------------------------------------------------
+# Color palette — (light_mode, dark_mode) for every custom surface
+# ---------------------------------------------------------------------------
+# Header
+_HDR_BG          = ("#ffffff", "#0a0f1a")
+_HDR_TITLE       = ("#0f172a", "#e2e8f0")
+_HDR_BORDER      = ("#e2e8f0", "#1e293b")   # 1-px bottom separator drawn via a thin frame
+# Status pill inside header
+_PILL_BG         = ("#f1f5f9", "#1e293b")
+_PILL_STATUS_TXT = ("#475569", "#94a3b8")
+# Theme toggle button inside header
+_TOGGLE_BG       = ("#e2e8f0", "#1e293b")
+_TOGGLE_HOVER    = ("#cbd5e1", "#334155")
+_TOGGLE_TXT      = ("#0f172a", "#e2e8f0")
+# Card section labels (small caps)
+_CAPS_LABEL      = ("#64748b", "#64748b")
+# Counter
+_COUNTER_TXT     = ("#0f172a", "#e2e8f0")
+# Last-file muted text
+_MUTED_TXT       = ("#94a3b8", "#4b5563")
+# Status bar
+_STATUS_BAR_BG   = ("#f8fafc", "#0a0f1a")
+_STATUS_BAR_TXT  = ("#64748b", "#475569")
+
 
 class HomeFrame(ctk.CTkFrame):
     """Full-screen main view containing all controls.
 
     Args:
         parent: Root CTk window.
-        app: Application controller (:class:`~app.ScreenshotOrganizerApp`).
+        app: Application controller (:class:`~app.ScreenshotOrganizerApp`).\
     """
 
     def __init__(self, parent: ctk.CTk, app: "ScreenshotOrganizerApp") -> None:
@@ -55,17 +79,27 @@ class HomeFrame(ctk.CTkFrame):
     # ── Header ──────────────────────────────────────────────────────────
 
     def _build_header(self) -> None:
+        # Outer header frame
         header = ctk.CTkFrame(
             self,
             corner_radius=0,
             height=68,
-            fg_color=("#1e293b", "#0a0f1a"),
+            fg_color=_HDR_BG,
         )
         header.grid(row=0, column=0, sticky="ew")
         header.grid_columnconfigure(1, weight=1)
         header.grid_propagate(False)
 
-        # Camera emoji as the app icon
+        # Thin bottom border line (gives light mode a clean edge)
+        border = ctk.CTkFrame(
+            self,
+            corner_radius=0,
+            height=1,
+            fg_color=_HDR_BORDER,
+        )
+        border.grid(row=0, column=0, sticky="sew")
+
+        # Camera emoji icon
         ctk.CTkLabel(
             header,
             text="📸",
@@ -77,16 +111,37 @@ class HomeFrame(ctk.CTkFrame):
             header,
             text="Screenshot Organizer",
             font=ctk.CTkFont(size=19, weight="bold"),
-            text_color=("#f1f5f9", "#e2e8f0"),
+            text_color=_HDR_TITLE,
         ).grid(row=0, column=1, padx=4, pady=14, sticky="w")
 
-        # Status indicator (right side)
+        # ── Right-side controls ───────────────────────────────────────
+        right = ctk.CTkFrame(header, fg_color="transparent")
+        right.grid(row=0, column=2, padx=(6, 16), pady=14)
+
+        # Theme toggle button (☀️ / 🌙)
+        current_theme = ctk.get_appearance_mode()
+        toggle_icon = "☀️" if current_theme.lower() == "dark" else "🌙"
+        self._theme_btn = ctk.CTkButton(
+            right,
+            text=toggle_icon,
+            width=36,
+            height=32,
+            corner_radius=8,
+            fg_color=_TOGGLE_BG,
+            hover_color=_TOGGLE_HOVER,
+            text_color=_TOGGLE_TXT,
+            font=ctk.CTkFont(size=16),
+            command=self._app.toggle_theme_action,
+        )
+        self._theme_btn.grid(row=0, column=0, padx=(0, 8))
+
+        # Status pill
         status_pill = ctk.CTkFrame(
-            header,
-            fg_color=("#0f172a", "#111827"),
+            right,
+            fg_color=_PILL_BG,
             corner_radius=20,
         )
-        status_pill.grid(row=0, column=2, padx=(6, 20), pady=18)
+        status_pill.grid(row=0, column=1)
 
         self._status_dot = ctk.CTkLabel(
             status_pill,
@@ -100,7 +155,7 @@ class HomeFrame(ctk.CTkFrame):
             status_pill,
             text="Idle",
             font=ctk.CTkFont(size=12, weight="bold"),
-            text_color=("#94a3b8", "#64748b"),
+            text_color=_PILL_STATUS_TXT,
         )
         self._status_text.grid(row=0, column=1, padx=(0, 12), pady=6)
 
@@ -131,7 +186,7 @@ class HomeFrame(ctk.CTkFrame):
             card,
             text="SESSION CONFIGURATION",
             font=ctk.CTkFont(size=10, weight="bold"),
-            text_color=("#94a3b8", "#475569"),
+            text_color=_CAPS_LABEL,
         ).grid(row=0, column=0, columnspan=3, padx=18, pady=(18, 6), sticky="w")
 
         # ── Session Name ─────────────────────────────────────────────
@@ -206,14 +261,14 @@ class HomeFrame(ctk.CTkFrame):
             card,
             text="SCREENSHOTS CAPTURED",
             font=ctk.CTkFont(size=10, weight="bold"),
-            text_color=("#94a3b8", "#475569"),
+            text_color=_CAPS_LABEL,
         ).grid(row=0, column=0, padx=18, pady=(18, 4))
 
         self._counter_label = ctk.CTkLabel(
             card,
             text="000",
             font=ctk.CTkFont(size=56, weight="bold"),
-            text_color=("#1e293b", "#e2e8f0"),
+            text_color=_COUNTER_TXT,
         )
         self._counter_label.grid(row=1, column=0, padx=18, pady=(0, 4))
 
@@ -221,7 +276,7 @@ class HomeFrame(ctk.CTkFrame):
             card,
             text="No files processed yet",
             font=ctk.CTkFont(size=12),
-            text_color=("#94a3b8", "#4b5563"),
+            text_color=_MUTED_TXT,
         )
         self._last_file_label.grid(row=2, column=0, padx=18, pady=(0, 18))
 
@@ -236,7 +291,7 @@ class HomeFrame(ctk.CTkFrame):
             card,
             text="ACTIONS",
             font=ctk.CTkFont(size=10, weight="bold"),
-            text_color=("#94a3b8", "#475569"),
+            text_color=_CAPS_LABEL,
         ).grid(row=0, column=0, columnspan=2, padx=18, pady=(18, 10), sticky="w")
 
         # ── Primary actions (Start / Stop) ────────────────────────────
@@ -258,8 +313,9 @@ class HomeFrame(ctk.CTkFrame):
             height=44,
             corner_radius=11,
             font=ctk.CTkFont(size=14, weight="bold"),
-            fg_color=("#374151", "#1f2937"),
-            hover_color=("#4b5563", "#374151"),
+            fg_color=("#cbd5e1", "#1f2937"),
+            hover_color=("#94a3b8", "#374151"),
+            text_color=("#475569", "#94a3b8"),
             state="disabled",
             command=self._app.stop_session_action,
         )
@@ -317,7 +373,7 @@ class HomeFrame(ctk.CTkFrame):
             self,
             corner_radius=0,
             height=30,
-            fg_color=("#f1f5f9", "#0a0f1a"),
+            fg_color=_STATUS_BAR_BG,
         )
         bar.grid(row=2, column=0, sticky="ew")
         bar.grid_propagate(False)
@@ -326,7 +382,7 @@ class HomeFrame(ctk.CTkFrame):
             bar,
             text=f"Ready  •  Screenshot Organizer v{_APP_VERSION}",
             font=ctk.CTkFont(size=11),
-            text_color=("#64748b", "#475569"),
+            text_color=_STATUS_BAR_TXT,
         )
         self._status_bar_label.pack(side="left", padx=16, pady=5)
 
@@ -381,6 +437,15 @@ class HomeFrame(ctk.CTkFrame):
             text: Message to display.
         """
         self._status_bar_label.configure(text=text)
+
+    def update_theme_icon(self, theme: str) -> None:
+        """Update the ☀️/🌙 toggle button icon to reflect the current theme.
+
+        Args:
+            theme: ``"dark"`` or ``"light"``.
+        """
+        icon = "☀️" if theme.lower() == "dark" else "🌙"
+        self._theme_btn.configure(text=icon)
 
     # ------------------------------------------------------------------
     # Field accessors

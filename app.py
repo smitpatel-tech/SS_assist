@@ -288,6 +288,16 @@ class ScreenshotOrganizerApp(ctk.CTk):
         logger.info("Application exiting.")
         self.destroy()
 
+    def toggle_theme_action(self) -> None:
+        """Toggle between dark and light appearance mode instantly."""
+        current = ctk.get_appearance_mode().lower()
+        new_theme = "light" if current == "dark" else "dark"
+        ctk.set_appearance_mode(new_theme)
+        self.config.theme = new_theme
+        self.home.update_theme_icon(new_theme)
+        self.config_manager.save()
+        logger.info("Theme toggled to '%s'.", new_theme)
+
     # ------------------------------------------------------------------
     # Thread-safe event callbacks
     # ------------------------------------------------------------------
@@ -324,6 +334,7 @@ class ScreenshotOrganizerApp(ctk.CTk):
         self.config = new_config
         self.config_manager.update(new_config)
         ctk.set_appearance_mode(new_config.theme)
+        self.home.update_theme_icon(new_config.theme)
         logger.info("Settings updated and saved.")
 
 
