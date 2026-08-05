@@ -1,0 +1,64 @@
+2026-08-05 19:10:08 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 19:10:08 [INFO    ] core.analytics: Analytics disabled — using no-op client.
+2026-08-05 19:10:09 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 19:10:32 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 19:10:32 [INFO    ] __main__: Application exiting.
+2026-08-05 19:10:35 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 19:10:35 [INFO    ] core.analytics: Analytics disabled — using no-op client.
+2026-08-05 19:10:36 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 19:11:08 [INFO    ] core.session_manager: Session started.  Destination: 'C:\Users\smit\Pictures\Screenshots\ost'
+2026-08-05 19:11:08 [INFO    ] core.watcher: Watching for new screenshots in: C:\Users\smit\Pictures\Screenshots
+2026-08-05 19:11:08 [INFO    ] __main__: Session 'ost' started.  Destination: C:\Users\smit\Pictures\Screenshots\ost
+2026-08-05 19:11:29 [DEBUG   ] core.watcher: New screenshot detected: Screenshot 2026-08-05 191129.png
+2026-08-05 19:11:30 [DEBUG   ] core.file_handler: File stable after 3 polls: Screenshot 2026-08-05 191129.png (1193846 bytes)
+2026-08-05 19:11:30 [INFO    ] core.file_handler: Moved 'Screenshot 2026-08-05 191129.png'  →  'C:\Users\smit\Pictures\Screenshots\ost\Step_001.png'
+2026-08-05 19:11:30 [INFO    ] core.session_manager: Screenshot #1 saved as 'Step_001.png'
+2026-08-05 19:12:16 [INFO    ] core.watcher: Watcher stopped.
+2026-08-05 19:12:16 [INFO    ] core.session_manager: Session stopped.  Files processed: 1
+2026-08-05 19:12:16 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 19:12:16 [INFO    ] __main__: Application exiting.
+2026-08-05 21:14:31 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 21:14:31 [INFO    ] core.analytics: Analytics disabled — using no-op client.
+2026-08-05 21:14:32 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 21:14:58 [INFO    ] core.session_manager: Session started.  Destination: 'C:\Users\smit\Pictures\Screenshots\ost'
+2026-08-05 21:14:58 [INFO    ] core.watcher: Watching for new screenshots in: C:\Users\smit\Pictures\Screenshots
+2026-08-05 21:14:58 [INFO    ] __main__: Session 'ost' started.  Destination: C:\Users\smit\Pictures\Screenshots\ost
+2026-08-05 21:15:14 [DEBUG   ] core.watcher: New screenshot detected: Screenshot 2026-08-05 211514.png
+2026-08-05 21:15:15 [DEBUG   ] core.file_handler: File stable after 3 polls: Screenshot 2026-08-05 211514.png (2868447 bytes)
+2026-08-05 21:15:15 [WARNING ] core.file_handler: Destination 'Step_001.png' already exists — bumping counter.
+2026-08-05 21:15:15 [INFO    ] core.file_handler: Moved 'Screenshot 2026-08-05 211514.png'  →  'C:\Users\smit\Pictures\Screenshots\ost\Step_002.png'
+2026-08-05 21:15:15 [INFO    ] core.session_manager: Screenshot #1 saved as 'Step_002.png'
+2026-08-05 21:15:33 [DEBUG   ] core.watcher: New screenshot detected: Screenshot 2026-08-05 211533.png
+2026-08-05 21:15:34 [DEBUG   ] core.file_handler: File stable after 3 polls: Screenshot 2026-08-05 211533.png (2868447 bytes)
+2026-08-05 21:15:34 [WARNING ] core.file_handler: Destination 'Step_002.png' already exists — bumping counter.
+2026-08-05 21:15:34 [INFO    ] core.file_handler: Moved 'Screenshot 2026-08-05 211533.png'  →  'C:\Users\smit\Pictures\Screenshots\ost\Step_003.png'
+2026-08-05 21:15:34 [INFO    ] core.session_manager: Screenshot #2 saved as 'Step_003.png'
+2026-08-05 21:15:39 [DEBUG   ] core.watcher: New screenshot detected: Screenshot 2026-08-05 211539.png
+2026-08-05 21:15:41 [DEBUG   ] core.file_handler: File stable after 3 polls: Screenshot 2026-08-05 211539.png (305891 bytes)
+2026-08-05 21:15:41 [WARNING ] core.file_handler: Destination 'Step_003.png' already exists — bumping counter.
+2026-08-05 21:15:41 [INFO    ] core.file_handler: Moved 'Screenshot 2026-08-05 211539.png'  →  'C:\Users\smit\Pictures\Screenshots\ost\Step_004.png'
+2026-08-05 21:15:41 [INFO    ] core.session_manager: Screenshot #3 saved as 'Step_004.png'
+2026-08-05 21:17:51 [INFO    ] core.watcher: Watcher stopped.
+2026-08-05 21:17:51 [INFO    ] core.session_manager: Session stopped.  Files processed: 3
+2026-08-05 21:17:58 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 21:17:58 [INFO    ] __main__: Application exiting.
+2026-08-05 21:24:01 [INFO    ] core.file_handler: Moved 'Screenshot 001.png'  ->  'C:\Users\smit\AppData\Local\Temp\tmpz2vwa9c1\session1\Step_001.png'
+2026-08-05 21:24:01 [INFO    ] core.file_handler: Moved 'Screenshot 002.png'  ->  'C:\Users\smit\AppData\Local\Temp\tmpz2vwa9c1\session1\Step_002.png'
+2026-08-05 21:25:05 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 21:25:05 [INFO    ] core.analytics: Analytics disabled — using no-op client.
+2026-08-05 21:25:05 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 21:29:00 [INFO    ] core.session_manager: Session started.  Destination: 'C:\Users\smit\Desktop\ss\ost'
+2026-08-05 21:29:00 [INFO    ] core.watcher: Watching for new screenshots in: C:\Users\smit\Pictures\Screenshots
+2026-08-05 21:29:00 [INFO    ] __main__: Session 'ost' started.  Destination: C:\Users\smit\Desktop\ss\ost
+2026-08-05 21:29:05 [DEBUG   ] core.watcher: New screenshot detected: Screenshot 2026-08-05 212905.png
+2026-08-05 21:29:07 [DEBUG   ] core.file_handler: File stable after 3 polls: Screenshot 2026-08-05 212905.png (153509 bytes)
+2026-08-05 21:29:07 [INFO    ] core.file_handler: Moved 'Screenshot 2026-08-05 212905.png'  ->  'C:\Users\smit\Desktop\ss\ost\Step_001.png'
+2026-08-05 21:29:07 [INFO    ] core.session_manager: Screenshot #1 saved as 'Step_001.png'
+2026-08-05 21:29:11 [DEBUG   ] core.watcher: New screenshot detected: Screenshot 2026-08-05 212911.png
+2026-08-05 21:29:12 [DEBUG   ] core.file_handler: File stable after 3 polls: Screenshot 2026-08-05 212911.png (151683 bytes)
+2026-08-05 21:29:12 [INFO    ] core.file_handler: Moved 'Screenshot 2026-08-05 212911.png'  ->  'C:\Users\smit\Desktop\ss\ost\Step_002.png'
+2026-08-05 21:29:12 [INFO    ] core.session_manager: Screenshot #2 saved as 'Step_002.png'
+2026-08-05 21:34:51 [INFO    ] core.watcher: Watcher stopped.
+2026-08-05 21:34:51 [INFO    ] core.session_manager: Session stopped.  Files processed: 2
+2026-08-05 21:34:51 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 21:34:51 [INFO    ] __main__: Application exiting.
