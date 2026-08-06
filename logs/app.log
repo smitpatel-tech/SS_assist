@@ -88,3 +88,77 @@
 2026-08-05 22:01:59 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
 2026-08-05 22:02:10 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
 2026-08-05 22:02:10 [INFO    ] __main__: Application exiting.
+2026-08-05 22:05:08 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 22:05:09 [INFO    ] core.analytics: Analytics disabled — using no-op client.
+2026-08-05 22:05:09 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 22:06:17 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 22:06:17 [INFO    ] __main__: Theme toggled to 'dark'.
+2026-08-05 22:08:26 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 22:08:26 [INFO    ] __main__: Application exiting.
+2026-08-05 22:08:30 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 22:08:30 [INFO    ] core.analytics: Analytics disabled — using no-op client.
+2026-08-05 22:08:30 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 22:09:27 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 22:09:27 [INFO    ] __main__: Theme toggled to 'light'.
+2026-08-05 22:19:41 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 22:19:41 [INFO    ] __main__: Theme toggled to 'dark'.
+2026-08-05 22:19:51 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 22:19:51 [INFO    ] __main__: Application exiting.
+2026-08-05 22:19:58 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 22:19:58 [INFO    ] core.analytics: Analytics disabled — using no-op client.
+2026-08-05 22:19:59 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 22:24:16 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 22:24:16 [INFO    ] __main__: Application exiting.
+2026-08-05 22:24:24 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 22:24:24 [INFO    ] core.analytics: Analytics disabled — using no-op client.
+2026-08-05 22:24:24 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 22:24:44 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 22:24:44 [INFO    ] __main__: Application exiting.
+2026-08-05 22:29:15 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 22:29:15 [INFO    ] core.analytics: Analytics disabled — using no-op client.
+2026-08-05 22:29:16 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 22:29:33 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 22:29:33 [INFO    ] __main__: Application exiting.
+2026-08-05 22:33:26 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 22:33:26 [INFO    ] core.analytics: Analytics enabled — using GA4 client.
+2026-08-05 22:33:27 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 22:33:28 [DEBUG   ] core.analytics: Analytics event 'app_open' → HTTP 204
+2026-08-05 22:33:37 [INFO    ] core.session_manager: Session started.  Destination: 'C:\Users\smit\Desktop\ss\ost'
+2026-08-05 22:33:37 [INFO    ] core.watcher: Watching for new screenshots in: C:\Users\smit\Pictures\Screenshots
+2026-08-05 22:33:39 [DEBUG   ] core.analytics: Analytics event 'session_start' → HTTP 204
+2026-08-05 22:33:39 [INFO    ] __main__: Session 'ost' started.  Destination: C:\Users\smit\Desktop\ss\ost
+2026-08-05 22:33:49 [DEBUG   ] core.watcher: New screenshot detected: Screenshot 2026-08-05 223349.png
+2026-08-05 22:33:50 [DEBUG   ] core.file_handler: File stable after 3 polls: Screenshot 2026-08-05 223349.png (47952 bytes)
+2026-08-05 22:33:50 [INFO    ] core.file_handler: Moved 'Screenshot 2026-08-05 223349.png'  ->  'C:\Users\smit\Desktop\ss\ost\Step_001.png'
+2026-08-05 22:33:51 [DEBUG   ] core.analytics: Analytics event 'file_processed' → HTTP 204
+2026-08-05 22:33:51 [INFO    ] core.session_manager: Screenshot #1 saved as 'Step_001.png'
+2026-08-05 22:34:31 [INFO    ] core.watcher: Watcher stopped.
+2026-08-05 22:34:32 [DEBUG   ] core.analytics: Analytics event 'session_stop' → HTTP 204
+2026-08-05 22:34:32 [INFO    ] core.session_manager: Session stopped.  Files processed: 1
+2026-08-05 22:34:32 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 22:34:32 [INFO    ] __main__: Application exiting.
+2026-08-05 22:36:33 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 22:36:33 [INFO    ] core.analytics: Analytics enabled — using GA4 client.
+2026-08-05 22:36:34 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 22:36:34 [DEBUG   ] core.analytics: Analytics event 'app_open' → HTTP 204
+2026-08-05 22:36:53 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 22:36:53 [INFO    ] __main__: Application exiting.
+2026-08-05 22:46:06 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 22:46:06 [INFO    ] core.analytics: Analytics enabled — using GA4 client.
+2026-08-05 22:46:06 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 22:46:07 [DEBUG   ] core.analytics: Analytics event 'app_open' → HTTP 204
+2026-08-05 22:46:11 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 22:46:11 [INFO    ] __main__: Application exiting.
+2026-08-05 22:46:41 [INFO    ] core.config: Settings loaded from E:\Projects\SS_assist\settings.json
+2026-08-05 22:46:41 [INFO    ] core.analytics: Analytics enabled — using GA4 client.
+2026-08-05 22:46:41 [INFO    ] __main__: Application started — Screenshot Organizer v1.0.0
+2026-08-05 22:46:42 [DEBUG   ] core.analytics: Analytics event 'app_open' → HTTP 204
+2026-08-05 22:47:07 [INFO    ] core.session_manager: Session started.  Destination: 'C:\Users\smit\Desktop\ss\ost_'
+2026-08-05 22:47:07 [INFO    ] core.watcher: Watching for new screenshots in: C:\Users\smit\Pictures\Screenshots
+2026-08-05 22:47:07 [DEBUG   ] core.analytics: Analytics event 'session_start' → HTTP 204
+2026-08-05 22:47:07 [INFO    ] __main__: Session 'ost_' started.  Destination: C:\Users\smit\Desktop\ss\ost_
+2026-08-05 22:47:42 [INFO    ] core.watcher: Watcher stopped.
+2026-08-05 22:47:42 [DEBUG   ] core.analytics: Analytics event 'session_stop' → HTTP 204
+2026-08-05 22:47:42 [INFO    ] core.session_manager: Session stopped.  Files processed: 0
+2026-08-05 22:47:42 [INFO    ] core.config: Settings saved to E:\Projects\SS_assist\settings.json
+2026-08-05 22:47:42 [INFO    ] __main__: Application exiting.

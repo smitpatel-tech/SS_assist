@@ -204,15 +204,26 @@ class HomeFrame(ctk.CTkFrame):
             font=ctk.CTkFont(size=13),
         )
         self.session_name_entry.grid(
-            row=1, column=1, columnspan=2, padx=(0, 18), pady=(6, 8), sticky="ew"
+            row=1, column=1, columnspan=2, padx=(0, 18), pady=(6, 2), sticky="ew"
         )
+        self.session_name_entry.bind("<KeyRelease>", self._check_session_conflict)
+
+        # Inline warning for existing session name
+        self._session_warn_label = ctk.CTkLabel(
+            card,
+            text="",
+            font=ctk.CTkFont(size=11),
+            text_color=("#0284c7", "#38bdf8"),  # info blue
+            anchor="w"
+        )
+        self._session_warn_label.grid(row=2, column=1, columnspan=2, padx=0, pady=(0, 4), sticky="w")
 
         # ── Destination Folder ────────────────────────────────────────
         ctk.CTkLabel(
             card,
             text="Destination",
             font=ctk.CTkFont(size=13),
-        ).grid(row=2, column=0, padx=(18, 10), pady=8, sticky="w")
+        ).grid(row=3, column=0, padx=(18, 10), pady=8, sticky="w")
 
         self.dest_entry = ctk.CTkEntry(
             card,
@@ -221,7 +232,8 @@ class HomeFrame(ctk.CTkFrame):
             corner_radius=9,
             font=ctk.CTkFont(size=13),
         )
-        self.dest_entry.grid(row=2, column=1, padx=(0, 8), pady=8, sticky="ew")
+        self.dest_entry.grid(row=3, column=1, padx=(0, 8), pady=8, sticky="ew")
+        self.dest_entry.bind("<KeyRelease>", self._check_session_conflict)
 
         ctk.CTkButton(
             card,
@@ -230,14 +242,61 @@ class HomeFrame(ctk.CTkFrame):
             height=38,
             corner_radius=9,
             command=self._browse_folder,
-        ).grid(row=2, column=2, padx=(0, 18), pady=8)
+        ).grid(row=3, column=2, padx=(0, 18), pady=8)
+
+        # ── Inline warning banner (hidden until needed) ───────────────
+        # Outer frame — amber tinted background
+        self._warn_frame = ctk.CTkFrame(
+            card,
+            corner_radius=8,
+            fg_color=("#fffbeb", "#1c1700"),       # amber-50 / near-black amber
+            border_color=("#f59e0b", "#92400e"),   # amber-400 / amber-800
+            border_width=1,
+        )
+        # Don't grid it yet — shown only when needed
+
+        # Left accent strip
+        ctk.CTkFrame(
+            self._warn_frame,
+            width=4,
+            corner_radius=0,
+            fg_color=("#f59e0b", "#d97706"),
+        ).pack(side="left", fill="y", padx=(0, 10))
+
+        # Text container
+        _txt = ctk.CTkFrame(self._warn_frame, fg_color="transparent")
+        _txt.pack(side="left", fill="both", expand=True, pady=8)
+
+        # Line 1: icon + bold heading
+        _head = ctk.CTkFrame(_txt, fg_color="transparent")
+        _head.pack(anchor="w")
+        ctk.CTkLabel(
+            _head,
+            text="⚠",
+            font=ctk.CTkFont(size=13),
+            text_color=("#b45309", "#fbbf24"),
+        ).pack(side="left", padx=(0, 4))
+        ctk.CTkLabel(
+            _head,
+            text="Wrong destination — this folder is inside Screenshots",
+            font=ctk.CTkFont(size=12, weight="bold"),
+            text_color=("#92400e", "#fbbf24"),
+        ).pack(side="left")
+
+        # Line 2: instruction
+        ctk.CTkLabel(
+            _txt,
+            text="Create a new folder in Documents or Desktop and select that instead.",
+            font=ctk.CTkFont(size=11),
+            text_color=("#a16207", "#d97706"),
+        ).pack(anchor="w", pady=(2, 0))
 
         # ── Prefix ───────────────────────────────────────────────────
         ctk.CTkLabel(
             card,
             text="Prefix",
             font=ctk.CTkFont(size=13),
-        ).grid(row=3, column=0, padx=(18, 10), pady=(8, 18), sticky="w")
+        ).grid(row=5, column=0, padx=(18, 10), pady=(8, 18), sticky="w")
 
         self.prefix_entry = ctk.CTkEntry(
             card,
@@ -247,7 +306,7 @@ class HomeFrame(ctk.CTkFrame):
             font=ctk.CTkFont(size=13),
         )
         self.prefix_entry.grid(
-            row=3, column=1, columnspan=2, padx=(0, 18), pady=(8, 18), sticky="ew"
+            row=5, column=1, columnspan=2, padx=(0, 18), pady=(8, 18), sticky="ew"
         )
 
     # ── Stats card ───────────────────────────────────────────────────────
@@ -471,6 +530,7 @@ class HomeFrame(ctk.CTkFrame):
         """
         self.dest_entry.delete(0, tk.END)
         self.dest_entry.insert(0, path)
+        self._check_session_conflict()
 
     # ------------------------------------------------------------------
     # Internal
@@ -485,12 +545,63 @@ class HomeFrame(ctk.CTkFrame):
         )
         if folder:
             self.set_dest_folder(folder)
+            self._check_dest_path(folder)
+
+    def _check_dest_path(self, folder: str) -> None:
+        """Show or hide the inline warning banner based on whether *folder*
+        is inside the watch folder.
+
+        Args:
+            folder: The path the user just selected as the destination base.
+        """
+        try:
+            from pathlib import Path
+            watch = Path(self._app.config.watch_folder).resolve()
+            chosen = Path(folder).resolve()
+            is_inside = (chosen == watch) or (watch in chosen.parents)
+            if is_inside:
+                # Slide the warning banner into row=4
+                self._warn_frame.grid(
+                    row=4, column=0, columnspan=3,
+                    padx=(14, 14), pady=(0, 6), sticky="ew"
+                )
+            else:
+                self._warn_frame.grid_remove()
+        except Exception:
+            self._warn_frame.grid_remove()
+
+        self._check_session_conflict()
+
+    def _check_session_conflict(self, event=None) -> None:
+        """Check if the session folder already exists and warn the user."""
+        session_name = self.get_session_name()
+        dest_str = self.get_dest_folder()
+        if not session_name or not dest_str:
+            self._session_warn_label.configure(text="")
+            return
+
+        try:
+            from pathlib import Path
+            dest_path = Path(dest_str)
+            if dest_path.is_dir():
+                target_folder = dest_path / session_name
+                if target_folder.exists() and target_folder.is_dir():
+                    count = len(list(target_folder.glob("*.*")))
+                    self._session_warn_label.configure(
+                        text=f"ℹ  Folder already exists (contains {count} file{'s' if count != 1 else ''}). New files will be added to it."
+                    )
+                else:
+                    self._session_warn_label.configure(text="")
+            else:
+                self._session_warn_label.configure(text="")
+        except Exception:
+            self._session_warn_label.configure(text="")
 
     def _restore_state(self) -> None:
         """Pre-populate fields from the last saved configuration."""
         cfg = self._app.config
         if cfg.last_dest_folder:
             self.set_dest_folder(cfg.last_dest_folder)
-        if cfg.last_session_name:
-            self.session_name_entry.insert(0, cfg.last_session_name)
+            self._check_dest_path(cfg.last_dest_folder)
+        # We intentionally DO NOT restore last_session_name so it stays blank
         self.prefix_entry.insert(0, cfg.default_prefix)

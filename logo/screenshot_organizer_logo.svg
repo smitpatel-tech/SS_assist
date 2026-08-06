@@ -1,0 +1,133 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#1c2944"/>
+      <stop offset="50%" stop-color="#121b32"/>
+      <stop offset="100%" stop-color="#0a1122"/>
+    </linearGradient>
+
+    <linearGradient id="card1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4fb8ec"/>
+      <stop offset="100%" stop-color="#2f7fd6"/>
+    </linearGradient>
+    <linearGradient id="card2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#45c9c7"/>
+      <stop offset="100%" stop-color="#3390d8"/>
+    </linearGradient>
+    <linearGradient id="card3Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#332a7a"/>
+      <stop offset="100%" stop-color="#5648c2"/>
+    </linearGradient>
+    <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a89bf0"/>
+      <stop offset="100%" stop-color="#6d5ce0"/>
+    </linearGradient>
+
+    <linearGradient id="folderBackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a63d8"/>
+      <stop offset="100%" stop-color="#123a9c"/>
+    </linearGradient>
+    <linearGradient id="folderGrad" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#4cc0f7"/>
+      <stop offset="55%" stop-color="#2a90f2"/>
+      <stop offset="100%" stop-color="#1358e0"/>
+    </linearGradient>
+
+    <linearGradient id="textLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2a8ff0"/>
+      <stop offset="100%" stop-color="#4fd0f5"/>
+    </linearGradient>
+
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+    <filter id="cardShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1024" height="1024" rx="192" ry="192" fill="url(#bgGrad)"/>
+
+  <!-- ===================== PHOTO CARDS ===================== -->
+  <g>
+    <g transform="translate(548,300) rotate(16)" filter="url(#cardShadow)">
+      <rect x="-150" y="-105" width="300" height="225" rx="24" ry="24" fill="#f5f7fa"/>
+      <rect x="-134" y="-89" width="268" height="193" rx="16" ry="16" fill="url(#card1Grad)"/>
+    </g>
+
+    <g transform="translate(508,300) rotate(5)" filter="url(#cardShadow)">
+      <rect x="-155" y="-108" width="310" height="230" rx="24" ry="24" fill="#f5f7fa"/>
+      <rect x="-139" y="-92" width="278" height="198" rx="16" ry="16" fill="url(#card2Grad)"/>
+    </g>
+
+    <g transform="translate(452,300) rotate(-9)" filter="url(#cardShadow)">
+      <rect x="-160" y="-112" width="320" height="240" rx="24" ry="24" fill="#f5f7fa"/>
+      <rect x="-144" y="-96" width="288" height="208" rx="16" ry="16" fill="url(#card3Grad)"/>
+      <circle cx="-70" cy="-38" r="26" fill="#c9bff2"/>
+      <path d="M -140 88 L -55 -8 L 15 62 L 55 18 L 140 88 Z" fill="url(#mountainGrad)"/>
+    </g>
+  </g>
+
+  <!-- ===================== FOLDER ===================== -->
+  <!-- back sliver -->
+  <path d="M 270 470
+           Q 270 440 300 440
+           L 760 440
+           Q 800 440 800 480
+           L 800 760
+           Q 800 800 760 800
+           L 300 800
+           Q 270 800 270 760 Z"
+        fill="url(#folderBackGrad)" transform="translate(-14,-14)"/>
+
+  <!-- front folder with tab -->
+  <g filter="url(#softShadow)">
+    <path d="M 280 500
+             Q 280 468 312 468
+             L 430 468
+             Q 452 468 466 452
+             L 486 428
+             Q 500 412 522 412
+             L 758 412
+             Q 800 412 800 454
+             L 800 762
+             Q 800 800 762 800
+             L 318 800
+             Q 280 800 280 762
+             Z"
+          fill="url(#folderGrad)"/>
+  </g>
+
+  <!-- ===================== CAMERA ===================== -->
+  <g transform="translate(540,630)">
+    <rect x="-128" y="-64" width="256" height="176" rx="32" ry="32" fill="#f4f7fb"/>
+    <rect x="-42" y="-100" width="84" height="44" rx="14" ry="14" fill="#f4f7fb"/>
+    <circle cx="0" cy="24" r="68" fill="#2a3550"/>
+    <circle cx="0" cy="24" r="49" fill="#f4f7fb"/>
+    <circle cx="0" cy="24" r="32" fill="#2a3550"/>
+  </g>
+
+  <!-- ===================== VIEWFINDER CORNER BRACKETS ===================== -->
+  <g stroke="#f4f7fb" stroke-width="18" stroke-linecap="round" fill="none">
+    <!-- top-left -->
+    <path d="M 366 560 L 366 522 Q 366 508 380 508 L 418 508"/>
+    <!-- top-right -->
+    <path d="M 714 560 L 714 522 Q 714 508 700 508 L 662 508"/>
+    <!-- bottom-left -->
+    <path d="M 366 700 L 366 738 Q 366 752 380 752 L 418 752"/>
+    <!-- bottom-right -->
+    <path d="M 714 700 L 714 738 Q 714 752 700 752 L 662 752"/>
+  </g>
+
+  <!-- ===================== TEXT ===================== -->
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="512" y="885" font-size="82" font-weight="800" fill="#f4f7fb" letter-spacing="3">SCREENSHOT</text>
+    <text x="512" y="952" font-size="66" font-weight="800" fill="#2a8ff0" letter-spacing="5">ORGANIZER</text>
+  </g>
+
+  <g>
+    <rect x="452" y="978" width="100" height="7" rx="3.5" fill="url(#textLineGrad)"/>
+    <circle cx="572" cy="981.5" r="6.5" fill="#2a8ff0"/>
+  </g>
+</svg>

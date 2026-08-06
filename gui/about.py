@@ -1,21 +1,22 @@
 """About Dialog for Screenshot Organizer."""
 
 import webbrowser
+from pathlib import Path
 
 import customtkinter as ctk
+from PIL import Image
 
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-GITHUB_URL = "https://github.com/yourusername/screenshot-organizer"
+GITHUB_URL = "https://github.com/smitpatel-tech/Screenshot_Organiser"
 
-_PRIVACY_TEXT = (
-    "This application does not collect, store, or transmit\n"
-    "any screenshot contents, filenames, or personal data.\n"
-    "Anonymous usage statistics are opt-in and disabled by default."
+_TERMS_TEXT = (
+    "This software is provided for personal and educational use.\n"
+    "Unauthorized copying, modification, or redistribution of the software is prohibited."
 )
 
-_LICENSE_TEXT = "Released under the MIT License."
+_LICENSE_TEXT = "Proprietary"
 
 
 class AboutDialog(ctk.CTkToplevel):
@@ -72,10 +73,10 @@ class AboutDialog(ctk.CTkToplevel):
         info_card.grid_columnconfigure(1, weight=1)
 
         _info_rows = [
-            ("Developer", "Your Name"),
-            ("Platform", "Windows 10 / 11"),
-            ("License", "MIT License"),
-            ("GitHub", "github.com/yourusername/screenshot-organizer"),
+            ("Developer", "Smit Patel"),
+            ("Copyright", "© 2026 Smit Patel, All Rights Reserved"),
+            ("License", "Proprietary"),
+            ("GitHub", "smitpatel-tech/Screenshot_Organiser"),
         ]
         for i, (label, value) in enumerate(_info_rows):
             pad_top = 16 if i == 0 else 6
@@ -96,27 +97,27 @@ class AboutDialog(ctk.CTkToplevel):
                 justify="right",
             ).grid(row=i, column=1, padx=(0, 16), pady=(pad_top, pad_bot), sticky="e")
 
-        # ── Privacy notice card ────────────────────────────────────────
-        privacy_card = ctk.CTkFrame(
+        # ── Terms & License notice card ────────────────────────────────
+        terms_card = ctk.CTkFrame(
             self,
             corner_radius=12,
             fg_color=("#fef3c7", "#1c1917"),
             border_color=("#fbbf24", "#78350f"),
             border_width=1,
         )
-        privacy_card.grid(row=4, column=0, padx=24, pady=(0, 20), sticky="ew")
-        privacy_card.grid_columnconfigure(0, weight=1)
+        terms_card.grid(row=4, column=0, padx=24, pady=(0, 20), sticky="ew")
+        terms_card.grid_columnconfigure(0, weight=1)
 
         ctk.CTkLabel(
-            privacy_card,
-            text="🔒  Privacy Notice",
+            terms_card,
+            text="📜  License & Terms",
             font=ctk.CTkFont(size=12, weight="bold"),
             text_color=("#92400e", "#fbbf24"),
         ).grid(row=0, column=0, padx=16, pady=(12, 2), sticky="w")
 
         ctk.CTkLabel(
-            privacy_card,
-            text=_PRIVACY_TEXT,
+            terms_card,
+            text=_TERMS_TEXT,
             font=ctk.CTkFont(size=11),
             text_color=("#78350f", "#d97706"),
             justify="left",
@@ -128,9 +129,21 @@ class AboutDialog(ctk.CTkToplevel):
         btn_frame.grid(row=5, column=0, padx=24, pady=(0, 28), sticky="ew")
         btn_frame.grid_columnconfigure((0, 1), weight=1)
 
+        # Load GitHub icon
+        try:
+            app_root = Path(__file__).resolve().parent.parent
+            github_icon = ctk.CTkImage(
+                light_image=Image.open(app_root / "assets" / "github_dark.png"),
+                dark_image=Image.open(app_root / "assets" / "github_light.png"),
+                size=(20, 20)
+            )
+        except Exception:
+            github_icon = None
+
         ctk.CTkButton(
             btn_frame,
-            text="⭐  GitHub",
+            text=" GitHub",
+            image=github_icon,
             height=38,
             corner_radius=10,
             fg_color=("#e2e8f0", "#1e293b"),

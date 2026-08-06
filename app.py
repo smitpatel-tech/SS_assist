@@ -139,13 +139,23 @@ class ScreenshotOrganizerApp(ctk.CTk):
             )
             return
 
-        # ── Guard: Prevent recursive directory loops ──────────────────
+        # ── Guard: Prevent destination inside the watch folder ─────────
         dest_path = Path(dest_str).resolve() / session_name
         watch_path = Path(watch_str).resolve()
         if watch_path in dest_path.parents or watch_path == dest_path:
-            messagebox.showerror(
-                "Invalid Path",
-                "The destination folder cannot be inside the watch folder.",
+            messagebox.showwarning(
+                "Wrong Destination Folder",
+                "Your destination folder is inside the Screenshots folder —\n"
+                "that\'s the same folder the app is watching for new screenshots.\n\n"
+                "This causes a conflict: the app would try to move files into\n"
+                "a folder it is also watching, which can create an infinite loop.\n\n"
+                "What to do:\n"
+                f"  1. Click \'Browse\' next to Destination\n"
+                f"  2. Navigate to Documents (or Desktop)\n"
+                f"  3. Create a NEW folder there (e.g. \'Practicals\')\n"
+                f"  4. Select that folder and click OK\n\n"
+                f"Example valid path:\n"
+                f"  Documents\\Practicals  (then session name becomes a subfolder)",
                 parent=self,
             )
             return
@@ -174,6 +184,7 @@ class ScreenshotOrganizerApp(ctk.CTk):
         self.config.last_dest_folder = dest_str
         self.config.last_session_name = session_name
         self.config.default_prefix = prefix
+        self.config_manager.save()
 
         # ── Start session ─────────────────────────────────────────────
         try:

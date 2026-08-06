@@ -116,24 +116,25 @@ class SettingsDialog(ctk.CTkToplevel):
         self._theme_menu.set(self._original.theme.capitalize())
         self._theme_menu.grid(row=2, column=1, columnspan=2, padx=(0, 16), pady=8, sticky="ew")
 
-        # Analytics
+        # Privacy
         ctk.CTkLabel(
             card,
-            text="Analytics",
+            text="Privacy",
             font=ctk.CTkFont(size=13),
-        ).grid(row=3, column=0, padx=(16, 8), pady=(8, 16), sticky="w")
+        ).grid(row=3, column=0, padx=(16, 8), pady=(12, 16), sticky="nw")
 
-        self._analytics_var = ctk.BooleanVar(value=self._original.analytics_enabled)
-        analytics_frame = ctk.CTkFrame(card, fg_color="transparent")
-        analytics_frame.grid(
-            row=3, column=1, columnspan=2, padx=(0, 16), pady=(8, 16), sticky="ew"
-        )
-        ctk.CTkSwitch(
-            analytics_frame,
-            text="Send anonymous usage statistics",
-            variable=self._analytics_var,
-            font=ctk.CTkFont(size=12),
-        ).pack(side="left")
+        ctk.CTkLabel(
+            card,
+            text=(
+                "To help improve Screenshot Organizer, basic app usage is securely "
+                "shared with the developer. We never collect your screenshots, filenames, "
+                "or any personal information."
+            ),
+            font=ctk.CTkFont(size=11),
+            text_color=("#64748b", "#94a3b8"),
+            wraplength=340,
+            justify="left",
+        ).grid(row=3, column=1, columnspan=2, padx=(0, 16), pady=(12, 16), sticky="w")
 
         # ── Action buttons ────────────────────────────────────────────
         btn_frame = ctk.CTkFrame(self, fg_color="transparent")
@@ -195,7 +196,6 @@ class SettingsDialog(ctk.CTkToplevel):
         """Validate and persist the updated settings."""
         watch_folder = self._watch_entry.get().strip()
         prefix = self._prefix_entry.get().strip() or "Step_"
-        analytics_enabled = self._analytics_var.get()
 
         new_config = AppConfig(
             watch_folder=watch_folder or self._original.watch_folder,
@@ -203,7 +203,7 @@ class SettingsDialog(ctk.CTkToplevel):
             default_prefix=prefix,
             theme=self._selected_theme,
             last_session_name=self._original.last_session_name,
-            analytics_enabled=analytics_enabled,
+            analytics_enabled=True,  # Always True per mandatory policy
         )
         self._on_save(new_config)
         self.destroy()

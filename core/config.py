@@ -13,9 +13,26 @@ from core.logger import get_logger
 
 logger = get_logger(__name__)
 
-# Project root directory (parent of core/)
-APP_ROOT: Path = Path(__file__).resolve().parent.parent
-SETTINGS_FILE: Path = APP_ROOT / "settings.json"
+import os
+import sys
+
+# Determine the project root or the executable directory
+if getattr(sys, 'frozen', False):
+    # Running as a PyInstaller bundle (.exe)
+    APP_ROOT = Path(sys.executable).parent
+else:
+    # Running as a standard Python script
+    APP_ROOT = Path(__file__).resolve().parent.parent
+
+# Use standard Windows AppData folder to prevent cluttering the .exe location
+_appdata = os.environ.get('APPDATA')
+if _appdata:
+    CONFIG_DIR = Path(_appdata) / "ScreenshotOrganizer"
+else:
+    CONFIG_DIR = Path.home() / ".screenshot_organizer"
+
+CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+SETTINGS_FILE: Path = CONFIG_DIR / "settings.json"
 
 # Default Windows Screenshots path — used if the config has no watch_folder set
 DEFAULT_WATCH_FOLDER: str = str(Path.home() / "Pictures" / "Screenshots")
@@ -30,7 +47,7 @@ class AppConfig:
     default_prefix: str = "Step_"
     theme: str = "dark"
     last_session_name: str = ""
-    analytics_enabled: bool = False
+    analytics_enabled: bool = True
 
 
 class ConfigManager:
