@@ -48,6 +48,7 @@ class AppConfig:
     theme: str = "dark"
     last_session_name: str = ""
     analytics_enabled: bool = True
+    last_docx_path: str = ""
 
 
 class ConfigManager:

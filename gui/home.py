@@ -61,8 +61,11 @@ class HomeFrame(ctk.CTkFrame):
     def __init__(self, parent: ctk.CTk, app: "ScreenshotOrganizerApp") -> None:
         super().__init__(parent, corner_radius=0, fg_color="transparent")
         self._app = app
+        self._current_layout_mode: Optional[str] = None
+        self._resize_timer: Optional[str] = None
         self._build_ui()
         self._restore_state()
+        self.bind("<Configure>", self._on_configure)
 
     # ------------------------------------------------------------------
     # Build UI
@@ -161,25 +164,108 @@ class HomeFrame(ctk.CTkFrame):
 
     # ── Scrollable content area ──────────────────────────────────────────
 
+    DESKTOP_BREAKPOINT = 860
+
     def _build_content(self) -> None:
-        content = ctk.CTkScrollableFrame(
+        self._content_scroll = ctk.CTkScrollableFrame(
             self,
             corner_radius=0,
             fg_color="transparent",
         )
-        content.grid(row=1, column=0, sticky="nsew")
-        content.grid_columnconfigure(0, weight=1)
+        self._content_scroll.grid(row=1, column=0, sticky="nsew")
+        self._content_scroll.grid_columnconfigure(0, weight=1)
+        try:
+            self._content_scroll._parent_canvas.configure(yscrollincrement=4)
+        except Exception:
+            pass
 
-        self._build_config_card(content)
-        self._build_stats_card(content)
-        self._build_buttons_card(content)
+        # Centering wrapper frame inside scrollable frame to ensure desktop proportionality
+        self._container = ctk.CTkFrame(
+            self._content_scroll,
+            fg_color="transparent",
+        )
+        self._container.pack(fill="both", expand=True, padx=20, pady=12)
+
+        self._build_config_card(self._container)
+        self._build_stats_card(self._container)
+        self._build_buttons_card(self._container)
+
+        self._apply_layout("compact")
+
+    def _on_configure(self, event: tk.Event) -> None:
+        """Handle window resize to dynamically switch between compact and desktop layouts."""
+        if event.widget != self:
+            return
+        if self._resize_timer:
+            self.after_cancel(self._resize_timer)
+        self._resize_timer = self.after(30, lambda: self._handle_resize(event.width))
+
+    def _handle_resize(self, width: int) -> None:
+        self._resize_timer = None
+        target_mode = "desktop" if width >= self.DESKTOP_BREAKPOINT else "compact"
+
+        # Constrain max width on large desktop/maximized screens
+        if target_mode == "desktop":
+            max_w = 1120
+            side_pad = max(24, (width - max_w) // 2)
+            self._container.pack_configure(padx=side_pad, pady=16)
+        else:
+            self._container.pack_configure(padx=20, pady=12)
+
+        if target_mode != self._current_layout_mode:
+            self._apply_layout(target_mode)
+
+    def _apply_layout(self, mode: str) -> None:
+        """Arrange cards in a 2-column desktop dashboard or 1-column compact stack."""
+        self._current_layout_mode = mode
+
+        self._config_card.grid_forget()
+        self._stats_card.grid_forget()
+        self._buttons_card.grid_forget()
+
+        if mode == "desktop":
+            # ── 2-Column Desktop Dashboard Layout ────────────────────────
+            # Left: Configuration (session inputs, naturally sized)
+            # Right: Live Counter on top, Action Controls on bottom
+            self._container.grid_columnconfigure(0, weight=1, uniform="dash_col")
+            self._container.grid_columnconfigure(1, weight=1, uniform="dash_col")
+            self._container.grid_rowconfigure(0, weight=0)
+            self._container.grid_rowconfigure(1, weight=0)
+            self._container.grid_rowconfigure(2, weight=0)
+
+            self._config_card.grid(
+                row=0, column=0, rowspan=2, padx=(0, 10), pady=0, sticky="nsew"
+            )
+            self._stats_card.grid(
+                row=0, column=1, padx=(10, 0), pady=(0, 10), sticky="ew"
+            )
+            self._buttons_card.grid(
+                row=1, column=1, padx=(10, 0), pady=0, sticky="ew"
+            )
+        else:
+            # ── 1-Column Compact Stacked Layout ──────────────────────────
+            self._container.grid_columnconfigure(0, weight=1, uniform="")
+            self._container.grid_columnconfigure(1, weight=0, uniform="")
+            self._container.grid_rowconfigure(0, weight=0)
+            self._container.grid_rowconfigure(1, weight=0)
+            self._container.grid_rowconfigure(2, weight=0)
+
+            self._config_card.grid(
+                row=0, column=0, rowspan=1, padx=0, pady=(0, 10), sticky="ew"
+            )
+            self._stats_card.grid(
+                row=1, column=0, rowspan=1, padx=0, pady=(0, 10), sticky="ew"
+            )
+            self._buttons_card.grid(
+                row=2, column=0, rowspan=1, padx=0, pady=0, sticky="ew"
+            )
 
     # ── Session configuration card ───────────────────────────────────────
 
-    def _build_config_card(self, parent: ctk.CTkScrollableFrame) -> None:
-        card = ctk.CTkFrame(parent, corner_radius=14)
-        card.grid(row=0, column=0, padx=24, pady=(24, 10), sticky="ew")
-        card.grid_columnconfigure(1, weight=1)
+    def _build_config_card(self, parent: ctk.CTkFrame) -> None:
+        self._config_card = ctk.CTkFrame(parent, corner_radius=14)
+        self._config_card.grid_columnconfigure(1, weight=1)
+        card = self._config_card
 
         # Card header label
         ctk.CTkLabel(
@@ -311,10 +397,10 @@ class HomeFrame(ctk.CTkFrame):
 
     # ── Stats card ───────────────────────────────────────────────────────
 
-    def _build_stats_card(self, parent: ctk.CTkScrollableFrame) -> None:
-        card = ctk.CTkFrame(parent, corner_radius=14)
-        card.grid(row=1, column=0, padx=24, pady=(0, 10), sticky="ew")
-        card.grid_columnconfigure(0, weight=1)
+    def _build_stats_card(self, parent: ctk.CTkFrame) -> None:
+        self._stats_card = ctk.CTkFrame(parent, corner_radius=14)
+        self._stats_card.grid_columnconfigure(0, weight=1)
+        card = self._stats_card
 
         ctk.CTkLabel(
             card,
@@ -341,10 +427,10 @@ class HomeFrame(ctk.CTkFrame):
 
     # ── Action buttons card ──────────────────────────────────────────────
 
-    def _build_buttons_card(self, parent: ctk.CTkScrollableFrame) -> None:
-        card = ctk.CTkFrame(parent, corner_radius=14)
-        card.grid(row=2, column=0, padx=24, pady=(0, 24), sticky="ew")
-        card.grid_columnconfigure((0, 1), weight=1)
+    def _build_buttons_card(self, parent: ctk.CTkFrame) -> None:
+        self._buttons_card = ctk.CTkFrame(parent, corner_radius=14)
+        self._buttons_card.grid_columnconfigure((0, 1), weight=1)
+        card = self._buttons_card
 
         ctk.CTkLabel(
             card,
@@ -398,19 +484,27 @@ class HomeFrame(ctk.CTkFrame):
         )
         self.open_folder_btn.grid(row=2, column=0, padx=(18, 6), pady=4, sticky="ew")
 
+        self.word_replacer_btn = ctk.CTkButton(
+            card,
+            text="📄   Replace in Word",
+            **_secondary_style,
+            command=self._app.open_word_replacer_action,
+        )
+        self.word_replacer_btn.grid(row=2, column=1, padx=(6, 18), pady=4, sticky="ew")
+
         ctk.CTkButton(
             card,
             text="⚙   Settings",
             **_secondary_style,
             command=self._app.open_settings_action,
-        ).grid(row=2, column=1, padx=(6, 18), pady=4, sticky="ew")
+        ).grid(row=3, column=0, padx=(18, 6), pady=4, sticky="ew")
 
         ctk.CTkButton(
             card,
             text="ℹ   About",
             **_secondary_style,
             command=self._app.open_about_action,
-        ).grid(row=3, column=0, padx=(18, 6), pady=(4, 18), sticky="ew")
+        ).grid(row=3, column=1, padx=(6, 18), pady=4, sticky="ew")
 
         # Exit button uses a distinct danger colour
         ctk.CTkButton(
@@ -423,7 +517,7 @@ class HomeFrame(ctk.CTkFrame):
             hover_color=("#fca5a5", "#7f1d1d"),
             text_color=("#991b1b", "#fca5a5"),
             command=self._app.exit_action,
-        ).grid(row=3, column=1, padx=(6, 18), pady=(4, 18), sticky="ew")
+        ).grid(row=4, column=0, columnspan=2, padx=18, pady=(4, 18), sticky="ew")
 
     # ── Status bar ───────────────────────────────────────────────────────
 

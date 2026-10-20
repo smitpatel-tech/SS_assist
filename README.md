@@ -15,6 +15,7 @@ A modern Windows desktop application built with **Python + CustomTkinter** that 
 | ⚙️ **Persistent config** | Settings saved to `settings.json` |
 | 📝 **Rotating logs** | Saved to `logs/app.log` (5 MB × 3 backups) |
 | 🔒 **Privacy-first** | No screenshot content is ever read or transmitted |
+| 📄 **Word Image Replacer** | Replace images in Word (`.docx`) line-wise with drag-and-drop picture reordering |
 | 📦 **PyInstaller-ready** | Build a standalone `.exe` in one command |
 
 ---
@@ -33,12 +34,14 @@ ScreenshotOrganizer/
 │   ├── logger.py           # Rotating file logger
 │   ├── watcher.py          # Watchdog folder monitor
 │   ├── file_handler.py     # Rename + move logic
+│   ├── word_replacer.py    # Docx line-wise image replacer engine
 │   ├── session_manager.py  # Session lifecycle
 │   └── analytics.py        # Analytics interface (GA4-ready)
 │
 ├── gui/
 │   ├── home.py             # Main UI frame
 │   ├── settings.py         # Settings dialog
+│   ├── word_replacer.py    # Word Replacer & picture reordering UI
 │   └── about.py            # About dialog
 │
 ├── assets/

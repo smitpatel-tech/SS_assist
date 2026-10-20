@@ -29,6 +29,7 @@ from core.session_manager import SessionManager
 from gui.about import AboutDialog
 from gui.home import HomeFrame
 from gui.settings import SettingsDialog
+from gui.word_replacer import WordReplacerDialog
 
 logger = get_logger(__name__)
 
@@ -79,6 +80,9 @@ class ScreenshotOrganizerApp(ctk.CTk):
         # Thread-safe UI callbacks: watcher thread → main thread via after()
         self.session_manager.on_file_processed = self._on_file_processed_cb
         self.session_manager.on_error = self._on_error_cb
+
+        # Active Word Replacer dialog reference (non-modal desktop window)
+        self._word_replacer_dialog: Optional[WordReplacerDialog] = None
 
         # ── Home frame ───────────────────────────────────────────────
         self.home = HomeFrame(self, app=self)
@@ -267,6 +271,36 @@ class ScreenshotOrganizerApp(ctk.CTk):
                 parent=self,
             )
 
+    def open_word_replacer_action(self) -> None:
+        """Open the Word Document Image Replacer window."""
+        # If an instance is already open, bring it to the front and un-minimize if needed
+        if self._word_replacer_dialog is not None:
+            try:
+                if self._word_replacer_dialog.winfo_exists():
+                    if self._word_replacer_dialog.state() == "iconic":
+                        self._word_replacer_dialog.deiconify()
+                    self._word_replacer_dialog.lift()
+                    self._word_replacer_dialog.focus_force()
+                    return
+            except Exception:
+                self._word_replacer_dialog = None
+
+        def _on_docx_used(docx_path: str) -> None:
+            self.config.last_docx_path = docx_path
+            self.config_manager.save()
+
+        def _on_dialog_close() -> None:
+            self._word_replacer_dialog = None
+
+        # Do not remember or pre-populate the pictures folder path
+        self._word_replacer_dialog = WordReplacerDialog(
+            parent=self,
+            initial_folder=None,
+            initial_docx=self.config.last_docx_path or None,
+            on_docx_used=_on_docx_used,
+            on_close=_on_dialog_close,
+        )
+
     def open_settings_action(self) -> None:
         """Open the Settings dialog."""
         dialog = SettingsDialog(
@@ -294,6 +328,14 @@ class ScreenshotOrganizerApp(ctk.CTk):
             if not answer:
                 return
             self.session_manager.stop_session()
+
+        if self._word_replacer_dialog is not None:
+            try:
+                if self._word_replacer_dialog.winfo_exists():
+                    self._word_replacer_dialog.destroy()
+            except Exception:
+                pass
+            self._word_replacer_dialog = None
 
         self.config_manager.save()
         logger.info("Application exiting.")
